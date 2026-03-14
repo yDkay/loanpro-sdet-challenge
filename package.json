@@ -1,0 +1,25 @@
+{
+  "name": "loanpro-sdet-challenge",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yDkay/loanpro-sdet-challenge.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/yDkay/loanpro-sdet-challenge/issues"
+  },
+  "homepage": "https://github.com/yDkay/loanpro-sdet-challenge#readme",
+  "devDependencies": {
+    "cypress": "^15.12.0",
+    "typescript": "^5.9.3",
+    "wait-on": "^9.0.4"
+  }
+}
