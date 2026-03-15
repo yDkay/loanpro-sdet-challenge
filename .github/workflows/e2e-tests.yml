@@ -1,0 +1,66 @@
+name: E2E Tests
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+jobs:
+    e2e-dev:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 20
+                  cache: "npm"
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Start application
+              run: |
+                  docker run -d -p 3000:3000 ghcr.io/danielsilva-loanpro/sdet-interview-challenge:latest
+                  npx wait-on http://localhost:3000/dev/users --timeout 60000
+
+            - name: Run E2E tests (dev)
+              run: npx cypress run --config baseUrl=http://localhost:3000/dev
+
+            - name: Upload test results
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: dev-test-results
+                  path: cypress/results/
+
+    e2e-prod:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 20
+                  cache: "npm"
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Start application
+              run: |
+                  docker run -d -p 3000:3000 ghcr.io/danielsilva-loanpro/sdet-interview-challenge:latest
+                  npx wait-on http://localhost:3000/prod/users --timeout 60000
+
+            - name: Run E2E tests (prod)
+              run: npx cypress run --config baseUrl=http://localhost:3000/prod
+
+            - name: Upload test results
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: prod-test-results
+                  path: cypress/results/

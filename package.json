@@ -18,7 +18,9 @@
   },
   "homepage": "https://github.com/yDkay/loanpro-sdet-challenge#readme",
   "devDependencies": {
+    "@types/node": "^25.5.0",
     "cypress": "^15.12.0",
+    "cypress-mochawesome-reporter": "^4.0.2",
     "typescript": "^5.9.3",
     "wait-on": "^9.0.4"
   }
